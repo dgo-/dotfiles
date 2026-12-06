@@ -8,11 +8,14 @@
 # Include config.d
 Include config.d/*
 
-# devbox
-Host devbox
-  HostName 2a01:4f8:1c17:4249::1
+# tyrande
+Host tyrande
   User dgo
-  ForwardAgent yes
+  Hostname tyrande
+
+Host devbox
+  User coder
+  Hostname tyrande
 
 # defaults
 Host *
@@ -23,9 +26,12 @@ Host *
   ForwardX11 no
 
   # use default identity by default
-  IdentityFile ~/.ssh/keys/id_ed25519
+  IdentityFile ~/.ssh/keys/id_ecdsa384
   IdentitiesOnly yes
   PreferredAuthentications publickey
+
+  # post quantum
+  KexAlgorithms mlkem768x25519-sha256
 
 {{- if eq .chezmoi.os "darwin" }}
   # mac os keychain
@@ -36,8 +42,7 @@ Host *
 
 ### examples
 # ssh generate key
-# ed25519 > ecdsa > rsa > dsa
-# ssh-keygen -o -a 100 -t ed25519 -f ~/.ssh/id_ed25519 -C "john@example.com"
+# ssh-keygen -o -a 100 -t ecdsa -b 384 -f ~/.ssh/id_ed25519 -C "john@example.com"
 
 # bastion
 # ssh -J <bastion-host> <remote-host>

@@ -5,6 +5,7 @@
 # brew install
 brew "git"
 brew "starship"
+brew "atuin"
 brew "neovim"
 brew "eza"
 brew "bat"
@@ -35,9 +36,6 @@ brew "golangci-lint"
 brew "uv"
 brew "ruff"
 brew "ty"
-
-# AI
-cask "claude-code"
 
 # terraform
 tap "hashicorp/tap"
